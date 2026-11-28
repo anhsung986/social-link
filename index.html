@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Link — Tạo Trang Chúc Mừng & Tỏ Tình</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SL</span>
+        <div>
+          <h1>Social Link</h1>
+          <p>Tạo trang lời chúc ngày lễ & tỏ tình, tự xuất file HTML lên GitHub</p>
+        </div>
+      </div>
+      <span id="apiBadge" class="api-badge">API: Termux Tunnel</span>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="panel">
+      <form id="createForm" class="card-box">
+        <h2>Tạo trang mới</h2>
+
+        <div class="field">
+          <label for="apiUrlInput">API Server URL (endpoint gốc)</label>
+          <input id="apiUrlInput" type="url" value="https://tuning-grams-economics-feeding.trycloudflare.com" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="themeSelect">Chủ đề</label>
+            <select id="themeSelect">
+              <option value="confession">Tỏ tình (có nút Đồng ý / Né)</option>
+              <option value="birthday">Chúc mừng sinh nhật</option>
+              <option value="tet">Chúc Tết Nguyên Đán</option>
+              <option value="holiday">Ngày lễ 8/3 & 20/10</option>
+              <option value="christmas">Giáng sinh an lành</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="slugInput">Tên đường dẫn (slug)</label>
+            <input id="slugInput" type="text" placeholder="vd: chuc-sinh-nhat-linh" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="titleInput">Tiêu đề</label>
+            <input id="titleInput" type="text" placeholder="vd: Gửi cậu một điều bất ngờ" />
+          </div>
+          <div class="field">
+            <label for="recipientInput">Người nhận</label>
+            <input id="recipientInput" type="text" placeholder="vd: Khánh Linh" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="senderInput">Người gửi</label>
+            <input id="senderInput" type="text" placeholder="vd: Tuấn Anh" />
+          </div>
+          <div class="field">
+            <label for="imageInput">Link ảnh (tùy chọn)</label>
+            <input id="imageInput" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="messageInput">Lời nhắn / Lời tỏ tình</label>
+          <textarea id="messageInput" rows="4" placeholder="Nhập lời chúc hoặc lời tỏ tình của bạn..."></textarea>
+        </div>
+
+        <div id="confessionBox" class="grid-2">
+          <div class="field">
+            <label for="yesTextInput">Nút Đồng ý</label>
+            <input id="yesTextInput" type="text" value="Đồng ý nha ❤️" />
+          </div>
+          <div class="field">
+            <label for="noTextInput">Nút Từ chối</label>
+            <input id="noTextInput" type="text" value="Đừng mơ 😅" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit" class="btn-primary">Tạo Link</button>
+          <span id="statusMsg" class="status-msg"></span>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <p>Đã tạo file HTML trên GitHub! (Đợi ~20–45s để GitHub Pages cập nhật)</p>
+          <div class="copy-row">
+            <input id="resultUrl" type="text" readonly />
+            <button id="copyBtn" type="button" class="btn-secondary">Copy</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <div class="card-box sticky-box">
+        <h2>Xem trước trực tiếp</h2>
+        <div id="pvStage" class="preview-stage">
+          <div class="preview-card">
+            <span id="pvBadge" class="pv-badge">Tỏ tình</span>
+            <h3 id="pvTitle">Gửi cậu một điều bất ngờ</h3>
+            <p id="pvRecipient" class="pv-sub">Dành tặng: Khánh Linh</p>
+            <div id="pvImgWrap" class="pv-img-wrap hidden">
+              <img id="pvImg" alt="Ảnh xem trước" />
+            </div>
+            <p id="pvMessage" class="pv-msg">Nhập lời chúc hoặc lời tỏ tình của bạn...</p>
+            <div id="pvActions" class="pv-actions">
+              <button id="pvYes" type="button" class="pv-yes">Đồng ý nha ❤️</button>
+              <button id="pvNo" type="button" class="pv-no">Đừng mơ 😅</button>
+            </div>
+            <p id="pvReply" class="pv-reply hidden"></p>
+            <p id="pvSender" class="pv-from">Từ: Tuấn Anh</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/presets.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+          </html>
+          
